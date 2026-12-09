@@ -2246,13 +2246,13 @@ function changelogSection(text, version) {
   return out.join('\n');
 }
 
-/** 拉取远端更新日志（GitHub raw，带时间戳防缓存）；失败返回空串，不影响更新流程 */
+/** 拉取远端更新日志（经本地服务代理，私有仓需令牌）；失败返回空串，不影响更新流程 */
 async function fetchChangelog() {
-  const url = 'https://raw.githubusercontent.com/FujiwaraC9/NvCheckListTool/main/CHANGELOG.md';
   try {
-    const resp = await fetch(url + '?_t=' + Date.now(), { cache: 'no-store' });
+    const resp = await fetch('/api/changelog?_t=' + Date.now(), { cache: 'no-store' });
     if (!resp.ok) return '';
-    return await resp.text();
+    const data = await resp.json();
+    return (data && data.text) ? data.text : '';
   } catch (e) {
     return '';
   }

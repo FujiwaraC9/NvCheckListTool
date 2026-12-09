@@ -1,5 +1,11 @@
 # 更新日志
 
+## v1.0.12（2026-12-09）
+- 发布源迁移：项目源码 / version.json / 自动更新 / CHANGELOG 改由企业私有仓 eamon-yang_Quectel/NvCheckList 提供
+- 默认配置仍从公开仓 FujiwaraC9/NvCheckListTool 读取（匿名可读，不受私有仓限制）
+- server.py 增加访问令牌支持（环境变量 NVCHECKLIST_GITHUB_TOKEN 或本地 github_token.txt，缺失时自动从本机 git 凭据获取），用于拉取私有仓的版本清单与文件
+- 更新弹窗的更新日志改由本地服务 /api/changelog 代理拉取，避免浏览器直连私有仓 404
+
 ## v1.0.11（2026-12-09）
 - 同步云端配置里 4 条 ylog 备注的措辞（dsp_log_set / reserved2 / cap_log_enable / cs_eb_enable）：改为「如果因为打开过ylog导致值不为0x0，可以关闭ylog后直接在校准模式load」，本地离线快照一并更新
 

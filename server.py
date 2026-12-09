@@ -121,7 +121,7 @@ def _read_cmdline(tool, commands):
 
 # ---- 更新机制 ----
 # GitHub 仓库地址（raw 文件直链基础）
-GITHUB_RAW = 'https://raw.githubusercontent.com/FujiwaraC9/NvCheckListTool/main/'
+GITHUB_RAW = 'https://raw.githubusercontent.com/eamon-yang_Quectel/NvCheckList/main/'
 REMOTE_VERSION_URL = GITHUB_RAW + 'version.json'
 # 追踪的文件列表（与 generate-version.py 保持一致）
 TRACKED_FILES = [
@@ -132,6 +132,46 @@ TRACKED_FILES = [
 ]
 # 更新后需要重启服务才生效的文件
 RESTART_FILES = {'server.py', '启动启动通通启动.bat'}
+
+
+# 企业私有仓的 raw 匿名读不到（会 404），需带令牌。
+# 令牌来源优先级：环境变量 NVCHECKLIST_GITHUB_TOKEN -> 本地 github_token.txt -> 本机 git 凭据(GCM)
+def _github_token():
+    tok = (os.environ.get('NVCHECKLIST_GITHUB_TOKEN') or '').strip()
+    if tok:
+        return tok
+    token_file = os.path.join(BASE_DIR, 'github_token.txt')
+    if os.path.isfile(token_file):
+        try:
+            with open(token_file, 'r', encoding='utf-8') as f:
+                tok = f.read().strip()
+            if tok:
+                return tok
+        except Exception:
+            pass
+    try:
+        proc = subprocess.run(
+            ['git', 'credential', 'fill'],
+            input='protocol=https\nhost=github.com\n\n',
+            capture_output=True, text=True, timeout=15,
+        )
+        for line in (proc.stdout or '').splitlines():
+            if line.startswith('password='):
+                return line.split('=', 1)[1].strip()
+    except Exception:
+        pass
+    return ''
+
+
+def _github_headers():
+    headers = {'User-Agent': 'NvCheckList/3.0'}
+    token = _github_token()
+    if token:
+        headers['Authorization'] = 'Bearer ' + token
+    return headers
+
+
+CHANGELOG_URL = GITHUB_RAW + 'CHANGELOG.md'
 
 
 def _sha1_file(path):
@@ -246,6 +286,8 @@ class Handler(SimpleHTTPRequestHandler):
             self.handle_update_check()
         elif parsed.path == '/api/device/rfboard' and method == 'GET':
             self.handle_device_rfboard()
+        elif parsed.path == '/api/changelog' and method == 'GET':
+            self.handle_changelog()
         else:
             # 非代理路径只接受普通 GET/HEAD/OPTIONS 静态访问
             if method == 'GET':
@@ -392,11 +434,23 @@ class Handler(SimpleHTTPRequestHandler):
         except Exception as e:
             self.send_json(502, {'ok': False, 'error': '无法访问 SVN：%s' % e})
 
+    # ---- 更新日志代理 ----
+    def handle_changelog(self):
+        """带令牌拉取企业仓的 CHANGELOG.md，供更新弹窗显示（私有仓浏览器直连会 404）。"""
+        try:
+            url = CHANGELOG_URL + '?t=' + str(int(time.time()))
+            req = urllib.request.Request(url, headers=_github_headers())
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                text = resp.read().decode('utf-8')
+            self.send_json(200, {'ok': True, 'text': text})
+        except Exception as e:
+            self.send_json(502, {'ok': False, 'error': '无法读取更新日志：%s' % e})
+
     # ---- 更新检查 ----
     def _fetch_remote_manifest(self):
         """拉取远程 version.json。追加时间戳参数绕过 CDN 缓存，始终取最新清单。"""
         url = REMOTE_VERSION_URL + '?t=' + str(int(time.time()))
-        req = urllib.request.Request(url, headers={'User-Agent': 'NvCheckList/3.0'})
+        req = urllib.request.Request(url, headers=_github_headers())
         with urllib.request.urlopen(req, timeout=15) as resp:
             return json.loads(resp.read().decode('utf-8'))
 
@@ -469,7 +523,7 @@ class Handler(SimpleHTTPRequestHandler):
                 expect = remote_files.get(rel, '')
                 try:
                     url = GITHUB_RAW + urllib.parse.quote(rel) + '?t=' + str(int(time.time()))
-                    req = urllib.request.Request(url, headers={'User-Agent': 'NvCheckList/3.0'})
+                    req = urllib.request.Request(url, headers=_github_headers())
                     with urllib.request.urlopen(req, timeout=60) as resp:
                         data = resp.read()
                     # 完整性校验：下载内容与远程清单哈希一致才落盘

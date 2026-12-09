@@ -1,10 +1,10 @@
 {
-  "version": "v1.0.11",
+  "version": "v1.0.12",
   "files": {
-    "index.html": "5e467b436a67beb050088b2c80c71ab80868dd2c",
-    "app.js": "ce4d5a204a99a8a80881d42f0fc65fad62a8b910",
+    "index.html": "5306961105341028b6624bb4c4fbb34107d09ddc",
+    "app.js": "af98364d274db4380126f90c5c011c6cf7dc20bb",
     "styles.css": "5fe7ef5dd14cdd446b1cb35646878ac683d1fde8",
-    "server.py": "58e31c175292885ecee5251afd10099aace809f9",
+    "server.py": "d7d04eac583d37c76c41378ab4073970603ae42f",
     "启动启动通通启动.bat": "be4c520742857e7404c7ca57fc3f6e08d8a198e1",
     "lib/db.js": "eecfeaf557bb4624e7f216e1133bcd6b02adaded",
     "lib/serial.js": "ea7e43c6154fd8eafcb80cc22342e0b144f19126",
