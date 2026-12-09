@@ -105,7 +105,7 @@ window.DEFAULT_CHECKLIST = {
         fm: "nv_type_4band.nvm",
         xml: "RDNV/NV_REF_PARAMETER.xml"
       },
-      note: "Check时需要关闭ylog，建议开机后直接Check，如果因为开关过ylog导致值不为0x0，可以重新全擦刷包后直接在校准模式load"
+      note: "Check时需要关闭ylog，建议开机后直接Check，如果因为打开过ylog导致值不为0x0，可以关闭ylog后直接在校准模式load"
     },
     {
       name: "reserved2",
@@ -115,7 +115,7 @@ window.DEFAULT_CHECKLIST = {
         fm: "nv_type_4band.nvm",
         xml: "RDNV/NV_REF_PARAMETER.xml"
       },
-      note: "Check时需要关闭ylog，建议开机后直接Check，如果因为开关过ylog导致值不为0x0，可以重新全擦刷包后直接在校准模式load"
+      note: "Check时需要关闭ylog，建议开机后直接Check，如果因为打开过ylog导致值不为0x0，可以关闭ylog后直接在校准模式load"
     },
     {
       name: "cap_log_enable",
@@ -125,7 +125,7 @@ window.DEFAULT_CHECKLIST = {
         fm: "nv_type_4band.nvm",
         xml: "RDNV/NV_REF_PARAMETER.xml"
       },
-      note: "Check时需要关闭ylog，建议开机后直接Check，如果因为开关过ylog导致值不为0x0，可以重新全擦刷包后直接在校准模式load"
+      note: "Check时需要关闭ylog，建议开机后直接Check，如果因为打开过ylog导致值不为0x0，可以关闭ylog后直接在校准模式load"
     },
     {
       name: "cs_eb_enable",
@@ -135,7 +135,7 @@ window.DEFAULT_CHECKLIST = {
         fm: null,
         xml: "RDNV/NV_REF_PARAMETER.xml"
       },
-      note: "Check时需要关闭ylog，建议开机后直接Check，如果因为开关过ylog导致值不为0x0，可以重新全擦刷包后直接在校准模式load"
+      note: "Check时需要关闭ylog，建议开机后直接Check，如果因为打开过ylog导致值不为0x0，可以关闭ylog后直接在校准模式load"
     },
     {
       name: "sim_cap_switch",

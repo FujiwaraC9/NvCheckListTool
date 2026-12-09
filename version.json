@@ -1,7 +1,7 @@
 {
-  "version": "v1.0.10",
+  "version": "v1.0.11",
   "files": {
-    "index.html": "5b63ba1c5da9bd9b435a38212d5b3b372effc0c1",
+    "index.html": "5e467b436a67beb050088b2c80c71ab80868dd2c",
     "app.js": "ce4d5a204a99a8a80881d42f0fc65fad62a8b910",
     "styles.css": "5fe7ef5dd14cdd446b1cb35646878ac683d1fde8",
     "server.py": "58e31c175292885ecee5251afd10099aace809f9",
@@ -13,7 +13,7 @@
     "lib/excel-export.js": "dc5827a822c16f242036bd9625d64ae4adac400b",
     "lib/svn-check.js": "16d11a70ebeebb38bb81239e6cbe0c93cc5dd9e7",
     "lib/exceljs.min.js": "a684fb1596d556e35254de69ef0c2c546cffa031",
-    "config/default-checklist.js": "78448dea8309b5e9639f29f716a4d7500b218596",
-    "config/default-checklist.json": "a245852f1ec9e0d7e9a921eda7c59b48a9519e9c"
+    "config/default-checklist.js": "626869b44a0374db31dc6f48701e67eb87ec755a",
+    "config/default-checklist.json": "c45f5e380d3a9c45361483c95ade7655279b0180"
   }
 }
