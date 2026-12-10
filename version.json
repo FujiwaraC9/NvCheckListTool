@@ -1,10 +1,10 @@
 {
-  "version": "v1.0.13",
+  "version": "v1.0.14",
   "files": {
     "index.html": "5306961105341028b6624bb4c4fbb34107d09ddc",
     "app.js": "af98364d274db4380126f90c5c011c6cf7dc20bb",
     "styles.css": "5fe7ef5dd14cdd446b1cb35646878ac683d1fde8",
-    "server.py": "d7d04eac583d37c76c41378ab4073970603ae42f",
+    "server.py": "e44e25b08df87906ff70d52d9f610fa1ce72f2fc",
     "启动启动通通启动.bat": "be4c520742857e7404c7ca57fc3f6e08d8a198e1",
     "lib/db.js": "eecfeaf557bb4624e7f216e1133bcd6b02adaded",
     "lib/serial.js": "ea7e43c6154fd8eafcb80cc22342e0b144f19126",
@@ -13,7 +13,7 @@
     "lib/excel-export.js": "dc5827a822c16f242036bd9625d64ae4adac400b",
     "lib/svn-check.js": "16d11a70ebeebb38bb81239e6cbe0c93cc5dd9e7",
     "lib/exceljs.min.js": "a684fb1596d556e35254de69ef0c2c546cffa031",
-    "config/default-checklist.js": "402c7d2fcd6f1a085440be7ae0891a10cdeeaa48",
-    "config/default-checklist.json": "ebeeb518947ae57b95483d5b4fb15bb8d1a3351b"
+    "config/default-checklist.js": "12b743d413c43a948f48fce7081bf64c2a90c99a",
+    "config/default-checklist.json": "06cfb7abce2992c09b5c209b38f5ccbedd554e8a"
   }
 }

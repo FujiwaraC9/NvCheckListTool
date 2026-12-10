@@ -150,7 +150,7 @@ window.DEFAULT_CHECKLIST = {
     {
       name: "nas_ue_mode[0]",
       default: "0x2",
-      conditions: { platform: ["SL8541E"], android_version: ["12"], customer: ["新大陆定制", "东集QSC530CP-BSB", "东集QSC530CP-BSB21"] },
+      conditions: { platform: ["SL8541E","UIS7885"], android_version: ["12","通用"], customer: ["新大陆定制", "东集QSC530CP-BSB", "东集QSC530CP-BSB21"] },
       files: {
         fm: "td_nv_type.nvm",
         xml: "RDNV/LTE_NV_MODE_CFG.xml"
@@ -160,7 +160,7 @@ window.DEFAULT_CHECKLIST = {
     {
       name: "nas_ue_mode[1]",
       default: "0x2",
-      conditions: { platform: ["SL8541E"], android_version: ["12"], customer: ["新大陆定制", "东集QSC530CP-BSB", "东集QSC530CP-BSB21"] },
+      conditions: { platform: ["SL8541E","UIS7885"], android_version: ["12","通用"], customer: ["新大陆定制", "东集QSC530CP-BSB", "东集QSC530CP-BSB21"] },
       files: {
         fm: "td_nv_type.nvm",
         xml: "RDNV/LTE_NV_MODE_CFG.xml"
@@ -170,7 +170,7 @@ window.DEFAULT_CHECKLIST = {
     {
       name: "nas_ue_usage_setting[0]",
       default: "0x1",
-      conditions: { platform: ["SL8541E"], android_version: ["12"], customer: ["新大陆定制", "东集QSC530CP-BSB", "东集QSC530CP-BSB21"] },
+      conditions: { platform: ["SL8541E","UIS7885"], android_version: ["12","通用"], customer: ["新大陆定制", "东集QSC530CP-BSB", "东集QSC530CP-BSB21"] },
       files: {
         fm: "td_nv_type.nvm",
         xml: "RDNV/LTE_NV_MODE_CFG.xml"
@@ -180,7 +180,7 @@ window.DEFAULT_CHECKLIST = {
     {
       name: "nas_ue_usage_setting[1]",
       default: "0x1",
-      conditions: { platform: ["SL8541E"], android_version: ["12"], customer: ["新大陆定制", "东集QSC530CP-BSB", "东集QSC530CP-BSB21"] },
+      conditions: { platform: ["SL8541E","UIS7885"], android_version: ["12","通用"], customer: ["新大陆定制", "东集QSC530CP-BSB", "东集QSC530CP-BSB21"] },
       files: {
         fm: "td_nv_type.nvm",
         xml: "RDNV/LTE_NV_MODE_CFG.xml"

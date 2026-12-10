@@ -134,8 +134,10 @@ TRACKED_FILES = [
 RESTART_FILES = {'server.py', '启动启动通通启动.bat'}
 
 
-# 企业私有仓的 raw 匿名读不到（会 404），需带令牌。
-# 令牌来源优先级：环境变量 NVCHECKLIST_GITHUB_TOKEN -> 本地 github_token.txt -> 本机 git 凭据(GCM)
+# 企业私有仓的 raw 匿名读不到（会 404），需要访问令牌。
+# 令牌来源：环境变量 NVCHECKLIST_GITHUB_TOKEN -> 本地 github_token.txt。
+# 刻意不调用 git credential fill：本机存在多个 GitHub 账号时，GCM 会弹出账号选择框
+# （还可能报「字符串绑定无效」），把「检查更新」变成要先登录。
 def _github_token():
     tok = (os.environ.get('NVCHECKLIST_GITHUB_TOKEN') or '').strip()
     if tok:
@@ -149,18 +151,15 @@ def _github_token():
                 return tok
         except Exception:
             pass
-    try:
-        proc = subprocess.run(
-            ['git', 'credential', 'fill'],
-            input='protocol=https\nhost=github.com\n\n',
-            capture_output=True, text=True, timeout=15,
-        )
-        for line in (proc.stdout or '').splitlines():
-            if line.startswith('password='):
-                return line.split('=', 1)[1].strip()
-    except Exception:
-        pass
     return ''
+
+
+def _token_hint(err):
+    """未配置令牌导致私有仓读取失败时，给出可操作的提示。"""
+    if _github_token():
+        return str(err)
+    return ('%s（企业私有仓需要访问令牌：请设置环境变量 NVCHECKLIST_GITHUB_TOKEN，'
+            '或在本工具目录放置 github_token.txt）' % err)
 
 
 def _github_headers():
@@ -444,7 +443,7 @@ class Handler(SimpleHTTPRequestHandler):
                 text = resp.read().decode('utf-8')
             self.send_json(200, {'ok': True, 'text': text})
         except Exception as e:
-            self.send_json(502, {'ok': False, 'error': '无法读取更新日志：%s' % e})
+            self.send_json(502, {'ok': False, 'error': '无法读取更新日志：%s' % _token_hint(e)})
 
     # ---- 更新检查 ----
     def _fetch_remote_manifest(self):
@@ -491,8 +490,8 @@ class Handler(SimpleHTTPRequestHandler):
                 'changedFiles': changed,
                 'needRestart': any(f in RESTART_FILES for f in changed),
             })
-        except urllib.error.URLError:
-            self.send_json(200, {'hasUpdate': False, 'error': '无法连接 GitHub 检查更新（可能未联网）'})
+        except urllib.error.URLError as e:
+            self.send_json(200, {'hasUpdate': False, 'error': '检查更新失败：%s' % _token_hint(e)})
         except Exception as e:
             self.send_json(200, {'hasUpdate': False, 'error': '检查更新失败：%s' % e})
 

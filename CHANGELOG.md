@@ -1,5 +1,9 @@
 # 更新日志
 
+## v1.0.14（2026-12-10）
+- nas_ue_mode[0]/[1]、nas_ue_usage_setting[0]/[1] 的适用条件放宽：平台加入 UIS7885、安卓版本加入「通用」（覆盖东集 QSC530CP-BSB/BSB21 这类 UIS7885 鸿蒙机型），保留原 SL8541E/7863/7861 + 安卓12
+- 修复「检查更新」弹出 GitHub 账号选择框的问题：server.py 取令牌不再调用 git credential fill（本机存在多个 GitHub 账号时 GCM 会弹框、还可能报「字符串绑定无效」）；改为只读环境变量 NVCHECKLIST_GITHUB_TOKEN 或本地 github_token.txt
+
 ## v1.0.13（2026-12-10）
 - nas_ue_mode[0]/[1]、nas_ue_usage_setting[0]/[1] 的适用客户由「新大陆定制」扩展为「新大陆定制 / 东集QSC530CP-BSB / 东集QSC530CP-BSB21」（期望值不变：nas_ue_mode=0x2、nas_ue_usage_setting=0x1）
 - 客户版本下拉框在安卓12 下同步新增「东集QSC530CP-BSB」「东集QSC530CP-BSB21」两个型号
