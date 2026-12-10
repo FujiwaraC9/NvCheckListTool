@@ -121,7 +121,7 @@ def _read_cmdline(tool, commands):
 
 # ---- 更新机制 ----
 # GitHub 仓库地址（raw 文件直链基础）
-GITHUB_RAW = 'https://raw.githubusercontent.com/eamon-yang_Quectel/NvCheckList/main/'
+GITHUB_RAW = 'https://raw.githubusercontent.com/FujiwaraC9/NvCheckListTool/main/'
 REMOTE_VERSION_URL = GITHUB_RAW + 'version.json'
 # 追踪的文件列表（与 generate-version.py 保持一致）
 TRACKED_FILES = [
@@ -134,8 +134,8 @@ TRACKED_FILES = [
 RESTART_FILES = {'server.py', '启动启动通通启动.bat'}
 
 
-# 企业私有仓的 raw 匿名读不到（会 404），需要访问令牌。
-# 令牌来源：环境变量 NVCHECKLIST_GITHUB_TOKEN -> 本地 github_token.txt。
+# 更新源由 GITHUB_RAW 决定：当前指向公开仓 FujiwaraC9/NvCheckListTool，匿名可读，检查更新无需登录。
+# 若改指向企业私有仓，则需访问令牌：环境变量 NVCHECKLIST_GITHUB_TOKEN -> 本地 github_token.txt。
 # 刻意不调用 git credential fill：本机存在多个 GitHub 账号时，GCM 会弹出账号选择框
 # （还可能报「字符串绑定无效」），把「检查更新」变成要先登录。
 def _github_token():

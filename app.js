@@ -2246,7 +2246,7 @@ function changelogSection(text, version) {
   return out.join('\n');
 }
 
-/** 拉取远端更新日志（经本地服务代理，私有仓需令牌）；失败返回空串，不影响更新流程 */
+/** 拉取远端更新日志（经本地服务代理拉取公开仓的 CHANGELOG）；失败返回空串，不影响更新流程 */
 async function fetchChangelog() {
   try {
     const resp = await fetch('/api/changelog?_t=' + Date.now(), { cache: 'no-store' });
