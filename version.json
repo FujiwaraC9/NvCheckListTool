@@ -1,5 +1,5 @@
 {
-  "version": "v1.0.12",
+  "version": "v1.0.13",
   "files": {
     "index.html": "5306961105341028b6624bb4c4fbb34107d09ddc",
     "app.js": "af98364d274db4380126f90c5c011c6cf7dc20bb",
@@ -13,7 +13,7 @@
     "lib/excel-export.js": "dc5827a822c16f242036bd9625d64ae4adac400b",
     "lib/svn-check.js": "16d11a70ebeebb38bb81239e6cbe0c93cc5dd9e7",
     "lib/exceljs.min.js": "a684fb1596d556e35254de69ef0c2c546cffa031",
-    "config/default-checklist.js": "626869b44a0374db31dc6f48701e67eb87ec755a",
-    "config/default-checklist.json": "c45f5e380d3a9c45361483c95ade7655279b0180"
+    "config/default-checklist.js": "402c7d2fcd6f1a085440be7ae0891a10cdeeaa48",
+    "config/default-checklist.json": "ebeeb518947ae57b95483d5b4fb15bb8d1a3351b"
   }
 }

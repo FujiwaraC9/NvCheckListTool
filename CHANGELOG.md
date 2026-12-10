@@ -1,5 +1,9 @@
 # 更新日志
 
+## v1.0.13（2026-12-10）
+- nas_ue_mode[0]/[1]、nas_ue_usage_setting[0]/[1] 的适用客户由「新大陆定制」扩展为「新大陆定制 / 东集QSC530CP-BSB / 东集QSC530CP-BSB21」（期望值不变：nas_ue_mode=0x2、nas_ue_usage_setting=0x1）
+- 客户版本下拉框在安卓12 下同步新增「东集QSC530CP-BSB」「东集QSC530CP-BSB21」两个型号
+
 ## v1.0.12（2026-12-09）
 - 发布源迁移：项目源码 / version.json / 自动更新 / CHANGELOG 改由企业私有仓 eamon-yang_Quectel/NvCheckList 提供
 - 默认配置仍从公开仓 FujiwaraC9/NvCheckListTool 读取（匿名可读，不受私有仓限制）
