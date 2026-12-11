@@ -1,5 +1,5 @@
 {
-  "version": "v1.0.15",
+  "version": "v1.0.16",
   "files": {
     "index.html": "5306961105341028b6624bb4c4fbb34107d09ddc",
     "app.js": "fa9fc6e4c51dc93e84af138cddbe79552e8e8823",
@@ -9,11 +9,11 @@
     "lib/db.js": "eecfeaf557bb4624e7f216e1133bcd6b02adaded",
     "lib/serial.js": "ea7e43c6154fd8eafcb80cc22342e0b144f19126",
     "lib/nvm-parser.js": "8261663062c926cefe994ab86116a6511ef153e4",
-    "lib/config-manager.js": "0d6dac490379de51fd792462a91116bb7dd5f87a",
+    "lib/config-manager.js": "8b63cd9f54ff99f840fc99a242cd92b1622f6237",
     "lib/excel-export.js": "dc5827a822c16f242036bd9625d64ae4adac400b",
     "lib/svn-check.js": "16d11a70ebeebb38bb81239e6cbe0c93cc5dd9e7",
     "lib/exceljs.min.js": "a684fb1596d556e35254de69ef0c2c546cffa031",
-    "config/default-checklist.js": "12b743d413c43a948f48fce7081bf64c2a90c99a",
-    "config/default-checklist.json": "06cfb7abce2992c09b5c209b38f5ccbedd554e8a"
+    "config/default-checklist.js": "ac5fedb33f5d9605181c8eb07c9555674b50221a",
+    "config/default-checklist.json": "5dbcd1b375827498f75b4f11aa3bcc313890c2ef"
   }
 }

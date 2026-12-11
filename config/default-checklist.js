@@ -33,7 +33,7 @@ window.DEFAULT_CHECKLIST = {
         "12": ["公版", "新大陆定制", "东集QSC530CP-BSB", "东集QSC530CP-BSB21"]
       },
       "options_by_platform": {
-        "UIS7885": ["东集/星云/优博讯"]
+        "UIS7885": ["东集", "星云/优博讯"]
       }
     },
     {
@@ -86,7 +86,7 @@ window.DEFAULT_CHECKLIST = {
       default: "0x0",
       expect_rules: [
         {
-          when: { platform: ["UIS7885"], customer: ["东集/星云/优博讯"] },
+          when: { platform: ["UIS7885"], customer: ["东集", "星云/优博讯"] },
           expect: ["0x3", "0x303"]
         }
       ],
@@ -95,7 +95,7 @@ window.DEFAULT_CHECKLIST = {
         fm: "ProductionParam.nvm",
         xml: "CustNV/SIM_HOT_PLUG_CFG.xml"
       },
-      note: "默认关闭，有特殊需求请提前确认；UIS7885 的东集/星云/优博讯 期望 0x3 或 0x303"
+      note: "默认关闭，有特殊需求请提前确认；UIS7885 的东集 / 星云/优博讯 期望 0x3 或 0x303"
     },
     {
       name: "dsp_log_set",
@@ -150,42 +150,42 @@ window.DEFAULT_CHECKLIST = {
     {
       name: "nas_ue_mode[0]",
       default: "0x2",
-      conditions: { platform: ["SL8541E","UIS7885"], android_version: ["12","通用"], customer: ["新大陆定制", "东集QSC530CP-BSB", "东集QSC530CP-BSB21"] },
+      conditions: { platform: ["SL8541E","UIS7885"], android_version: ["12","通用"], customer: ["新大陆定制", "东集"] },
       files: {
         fm: "td_nv_type.nvm",
         xml: "RDNV/LTE_NV_MODE_CFG.xml"
       },
-      note: "新大陆定制 / 东集QSC530CP-BSB / 东集QSC530CP-BSB21 检查，其余不关注"
+      note: "新大陆定制 / 东集 检查，其余不关注"
     },
     {
       name: "nas_ue_mode[1]",
       default: "0x2",
-      conditions: { platform: ["SL8541E","UIS7885"], android_version: ["12","通用"], customer: ["新大陆定制", "东集QSC530CP-BSB", "东集QSC530CP-BSB21"] },
+      conditions: { platform: ["SL8541E","UIS7885"], android_version: ["12","通用"], customer: ["新大陆定制", "东集"] },
       files: {
         fm: "td_nv_type.nvm",
         xml: "RDNV/LTE_NV_MODE_CFG.xml"
       },
-      note: "新大陆定制 / 东集QSC530CP-BSB / 东集QSC530CP-BSB21 检查，其余不关注"
+      note: "新大陆定制 / 东集 检查，其余不关注"
     },
     {
       name: "nas_ue_usage_setting[0]",
       default: "0x1",
-      conditions: { platform: ["SL8541E","UIS7885"], android_version: ["12","通用"], customer: ["新大陆定制", "东集QSC530CP-BSB", "东集QSC530CP-BSB21"] },
+      conditions: { platform: ["SL8541E","UIS7885"], android_version: ["12","通用"], customer: ["新大陆定制", "东集"] },
       files: {
         fm: "td_nv_type.nvm",
         xml: "RDNV/LTE_NV_MODE_CFG.xml"
       },
-      note: "新大陆定制 / 东集QSC530CP-BSB / 东集QSC530CP-BSB21 检查，其余不关注"
+      note: "新大陆定制 / 东集 检查，其余不关注"
     },
     {
       name: "nas_ue_usage_setting[1]",
       default: "0x1",
-      conditions: { platform: ["SL8541E","UIS7885"], android_version: ["12","通用"], customer: ["新大陆定制", "东集QSC530CP-BSB", "东集QSC530CP-BSB21"] },
+      conditions: { platform: ["SL8541E","UIS7885"], android_version: ["12","通用"], customer: ["新大陆定制", "东集"] },
       files: {
         fm: "td_nv_type.nvm",
         xml: "RDNV/LTE_NV_MODE_CFG.xml"
       },
-      note: "新大陆定制 / 东集QSC530CP-BSB / 东集QSC530CP-BSB21 检查，其余不关注"
+      note: "新大陆定制 / 东集 检查，其余不关注"
     },
     {
       name: "nv_nas_config[10]",
