@@ -149,16 +149,23 @@ echo   Python 3 not found - installing it automatically (needs internet).
 set "PYVER=3.12.7"
 set "PYURL=https://www.python.org/ftp/python/%PYVER%/python-%PYVER%-amd64.exe"
 set "PYIN=%TEMP%\python-%PYVER%-amd64.exe"
-if exist "%PYIN%" goto :do_install
+if exist "%PYIN%" goto :check_dl
 echo   Downloading Python %PYVER% ...
-curl.exe -L -s -o "%PYIN%" "%PYURL%" 2>nul
+curl.exe -L -f -s -S -o "%PYIN%" "%PYURL%" 2>nul
 if not exist "%PYIN%" powershell -NoProfile -ExecutionPolicy Bypass -Command "try{Invoke-WebRequest -UseBasicParsing -Uri '%PYURL%' -OutFile '%PYIN%'}catch{exit 1}"
-if not exist "%PYIN%" (
-  echo [ERROR] Could not download Python. Please install Python 3 manually from
-  echo         https://www.python.org/downloads/  then run this file again.
-  pause
-  exit /b 1
-)
+:check_dl
+set "PYSZ=0"
+for %%s in ("%PYIN%") do set "PYSZ=%%~zs"
+if %PYSZ% lss 1000000 goto :dl_failed
+goto :do_install
+
+:dl_failed
+del "%PYIN%" 2>nul
+echo [ERROR] Could not download Python. Please install Python 3 manually from
+echo         https://www.python.org/downloads/  then run this file again.
+pause
+exit /b 1
+
 :do_install
 echo   Installing Python %PYVER% (takes a minute) ...
 "%PYIN%" /quiet InstallAllUsers=0 PrependPath=1 Include_launcher=0
